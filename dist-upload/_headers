@@ -1,0 +1,30 @@
+# 🔄 AGGRESSIVE CACHE BUSTING - Never cache index.html
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate, max-age=0
+  Pragma: no-cache
+  Expires: 0
+
+# Default policy - no cache
+/*
+  Cache-Control: no-cache, no-store, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+
+# Cache versioned JS/CSS files (they have hash in filename)
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache fonts
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache images
+/images/*
+  Cache-Control: public, max-age=2592000, immutable
+
+# SPA routing fallback
+/* /index.html 200

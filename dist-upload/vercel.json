@@ -1,0 +1,10 @@
+{
+  "buildCommand": "echo 'Pre-built files'",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
